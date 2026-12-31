@@ -1,0 +1,14 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm, iosArm64, iosSimulatorArm64, wasmJs]
+
+apply:
+  - //templates/compose-lib.module-template.yaml
+
+dependencies:
+  - $kotlin.serialization.json: exported
+  - $libs.jetbrains.navigation3.ui: exported
+
+settings:
+  kotlin:
+    serialization: enabled

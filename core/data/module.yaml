@@ -1,0 +1,19 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm, iosArm64, iosSimulatorArm64, wasmJs]
+
+apply:
+  - //templates/kmp-common.module-template.yaml
+  - //templates/metro.module-template.yaml
+
+dependencies:
+  - //core/common
+  - //core/model: exported
+  - $kotlin.serialization.json
+  - $libs.androidx.datastore.core: exported
+  - $libs.androidx.datastore.core.okio
+  - $libs.okio
+
+settings:
+  kotlin:
+    serialization: enabled

@@ -1,0 +1,10 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm, iosArm64, iosSimulatorArm64, wasmJs]
+
+apply:
+  - //templates/feature-impl.module-template.yaml
+
+dependencies:
+  - //core/data
+  - //features/settings-api

@@ -1,0 +1,12 @@
+product: jvm/app
+
+dependencies:
+  - //app-shell
+  - $compose.desktop.currentOs
+  - $libs.kotlinx.coroutines.swing
+
+settings:
+  jvm:
+    release: 17
+    mainClass: nexus.kekkon.app.MainKt
+  compose: enabled

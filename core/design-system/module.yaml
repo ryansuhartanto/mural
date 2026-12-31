@@ -1,0 +1,6 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm, iosArm64, iosSimulatorArm64, wasmJs]
+
+apply:
+  - //templates/compose-lib.module-template.yaml

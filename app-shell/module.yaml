@@ -1,0 +1,34 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm, iosArm64, iosSimulatorArm64, wasmJs]
+
+apply:
+  - //templates/compose-lib.module-template.yaml
+  - //templates/metro.module-template.yaml
+
+dependencies:
+  - //core/common
+  - //core/model: exported
+  - //core/data: exported
+  - //core/design-system
+  - //core/ui
+  - //core/navigation
+  - //features/home-api
+  - //features/home-impl
+  - //features/settings-api
+  - //features/settings-impl
+  - $libs.jetbrains.lifecycle.runtime.compose
+  - $libs.jetbrains.lifecycle.viewmodel.compose
+  - $libs.jetbrains.lifecycle.viewmodel.navigation3
+
+test-dependencies:
+  - //core/testing
+  - $compose.uiTest
+
+test-dependencies@jvm:
+  - $compose.desktop.currentOs
+  - $libs.kotlinx.coroutines.swing
+
+settings:
+  kotlin:
+    serialization: enabled

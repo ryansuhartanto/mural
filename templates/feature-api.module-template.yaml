@@ -1,0 +1,9 @@
+apply:
+  - //templates/kmp-common.module-template.yaml
+
+dependencies:
+  - //core/navigation: exported
+
+settings:
+  kotlin:
+    serialization: enabled

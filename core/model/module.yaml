@@ -1,0 +1,10 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm, iosArm64, iosSimulatorArm64, wasmJs]
+
+apply:
+  - //templates/kmp-common.module-template.yaml
+
+settings:
+  kotlin:
+    serialization: enabled

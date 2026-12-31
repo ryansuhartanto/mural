@@ -1,0 +1,13 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm, iosArm64, iosSimulatorArm64, wasmJs]
+
+apply:
+  - //templates/kmp-common.module-template.yaml
+
+dependencies:
+  - //core/common: exported
+  - //core/model: exported
+  - //core/data: exported
+  - $libs.kotlinx.coroutines.test: exported
+  - $libs.turbine: exported

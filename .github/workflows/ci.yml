@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KTFMT_VERSION: "0.64"
+
+jobs:
+  format:
+    name: Format (ktfmt)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Cache ktfmt
+        id: ktfmt-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ktfmt
+          key: ktfmt-${{ env.KTFMT_VERSION }}
+
+      - name: Download ktfmt
+        if: steps.ktfmt-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/ktfmt
+          curl -fsSL "https://repo1.maven.org/maven2/com/facebook/ktfmt/${KTFMT_VERSION}/ktfmt-${KTFMT_VERSION}-with-dependencies.jar" \
+            -o ~/.cache/ktfmt/ktfmt.jar
+
+      - name: Check Kotlin formatting
+        run: |
+          find app-shell apps core features -name '*.kt' -print0 \
+            | xargs -0 java -jar ~/.cache/ktfmt/ktfmt.jar --kotlinlang-style --dry-run --set-exit-if-changed
+
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Test & Build (JVM)
+            target: jvm
+            os: ubuntu-latest
+            cache_path: ~/.cache/JetBrains/Kotlin
+            command: |
+              ./kotlin test -p jvm
+              ./kotlin build -m desktop
+          - name: Build (Web)
+            target: web
+            os: ubuntu-latest
+            cache_path: ~/.cache/JetBrains/Kotlin
+            command: ./kotlin build -m web
+          - name: Build (Android)
+            target: android
+            os: ubuntu-latest
+            cache_path: ~/.cache/JetBrains/Kotlin
+            command: ./kotlin build -m android
+          - name: Build (iOS)
+            target: ios
+            os: macos-latest
+            cache_path: ~/Library/Caches/JetBrains/Kotlin
+            command: ./kotlin build -m ios
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Kotlin Toolchain
+        uses: actions/cache@v6
+        with:
+          path: ${{ matrix.cache_path }}
+          key: ktc-${{ matrix.target }}-${{ hashFiles('kotlin', 'libs.versions.toml', 'project.yaml', '**/module.yaml', 'templates/*.yaml') }}
+          restore-keys: |
+            ktc-${{ matrix.target }}-
+
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.command }}

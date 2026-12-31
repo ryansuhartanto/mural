@@ -1,0 +1,15 @@
+dependencies:
+  - $libs.kotlinx.coroutines.core
+
+test-dependencies:
+  - $libs.kotlinx.coroutines.test
+  - $libs.turbine
+
+settings:
+  jvm:
+    release: 17
+  android:
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 1
+    minSdk: 26

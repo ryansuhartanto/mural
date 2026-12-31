@@ -1,0 +1,15 @@
+apply:
+  - //templates/compose-lib.module-template.yaml
+  - //templates/metro.module-template.yaml
+
+dependencies:
+  - //core/common
+  - //core/model
+  - //core/design-system
+  - //core/ui
+  - //core/navigation
+  - $libs.jetbrains.lifecycle.runtime.compose
+  - $libs.jetbrains.lifecycle.viewmodel.compose
+
+test-dependencies:
+  - //core/testing

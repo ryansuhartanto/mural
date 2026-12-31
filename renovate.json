@@ -1,0 +1,89 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track ktfmt version pinned in CI workflow",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/ci\\.yml$/"
+      ],
+      "matchStrings": [
+        "KTFMT_VERSION:\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "maven",
+      "depNameTemplate": "com.facebook:ktfmt"
+    },
+    {
+      "customType": "regex",
+      "description": "Surface Kotlin Toolchain releases in Dependency Dashboard until native kotlin-toolchain manager lands",
+      "managerFilePatterns": [
+        "/^kotlin$/"
+      ],
+      "matchStrings": [
+        "kotlin_cli_version=(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)"
+      ],
+      "datasourceTemplate": "maven",
+      "depNameTemplate": "org.jetbrains.kotlin:kotlin-cli"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Include Google Maven alongside Maven Central for root libs.versions.toml without settings.gradle.kts",
+      "matchManagers": [
+        "gradle"
+      ],
+      "registryUrls": [
+        "https://repo1.maven.org/maven2",
+        "https://dl.google.com/dl/android/maven2"
+      ]
+    },
+    {
+      "description": "Notify on stable Kotlin Toolchain releases only; ./kotlin verifies kotlin_cli_sha256 so update via ./kotlin update",
+      "matchPackageNames": [
+        "org.jetbrains.kotlin:kotlin-cli"
+      ],
+      "registryUrls": [
+        "https://packages.jetbrains.team/maven/p/amper/amper"
+      ],
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "groupName": "Metro",
+      "matchPackageNames": [
+        "/^dev\\.zacsweers\\.metro:/"
+      ]
+    },
+    {
+      "groupName": "AndroidX DataStore",
+      "matchPackageNames": [
+        "/^androidx\\.datastore:/"
+      ]
+    },
+    {
+      "groupName": "JetBrains Lifecycle",
+      "matchPackageNames": [
+        "/^org\\.jetbrains\\.androidx\\.lifecycle:/"
+      ]
+    },
+    {
+      "groupName": "kotlinx.coroutines",
+      "matchPackageNames": [
+        "/^org\\.jetbrains\\.kotlinx:kotlinx-coroutines-/"
+      ]
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": [
+        "github-actions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+product: android/app
+
+dependencies:
+  - //app-shell
+  - $libs.androidx.activity.compose
+  - $libs.kotlinx.coroutines.android
+
+settings:
+  jvm:
+    release: 17
+  android:
+    applicationId: nexus.kekkon.app
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 1
+    minSdk: 26
+    targetSdk: 36
+    versionCode: 1
+    versionName: "0.1.0"
+  compose: enabled

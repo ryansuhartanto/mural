@@ -1,0 +1,26 @@
+# Kotlin Toolchain build output & caches
+build/
+.kotlin/
+.amper/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.fleet/
+.DS_Store
+
+# Android signing & local overrides
+local.properties
+**/keystore.properties
+**/*.keystore
+**/*.jks
+
+# iOS / Xcode user state
+**/xcuserdata/
+**/DerivedData/
+*.xcworkspace/xcuserdata/
+
+# Logs
+*.log
+hs_err_pid*

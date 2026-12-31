@@ -1,0 +1,7 @@
+product: wasm-js/app
+
+dependencies:
+  - //app-shell
+
+settings:
+  compose: enabled
